@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chocolate Day – 9 Feb</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#3e1f0d,#6b3e26);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:#fff;
+}
+
+/* Card */
+.card{
+    width:100%;
+    max-width:380px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    padding:28px 22px;
+    border-radius:22px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+h1{font-size:1.9rem;}
+h2{font-size:1.1rem;margin:8px 0 16px;color:#ffd7b5;font-weight:400;}
+p{font-size:0.95rem;line-height:1.6;margin-bottom:18px;}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    background:#ff9f43;
+    color:#3e1f0d;
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+    z-index:10;
+}
+
+.popup.active{
+    opacity:1;
+    pointer-events:auto;
+}
+
+/* Wrapper container */
+.unwrap-box{
+    width:300px;
+    height:170px;
+    position:relative;
+    cursor:pointer;
+}
+
+/* Wrapper halves */
+.wrapper-half{
+    position:absolute;
+    top:0;
+    width:50%;
+    height:100%;
+    background:linear-gradient(135deg,#7a3f1d,#4b220b);
+    transition:1s ease;
+    z-index:2;
+}
+
+/* Zig-zag edges */
+.wrapper-half::after{
+    content:"";
+    position:absolute;
+    top:0;
+    width:18px;
+    height:100%;
+    background:
+      repeating-linear-gradient(
+        45deg,
+        #4b220b 0 6px,
+        #7a3f1d 6px 12px
+      );
+}
+
+.left{
+    left:0;
+    border-radius:12px 0 0 12px;
+}
+.left::after{
+    right:-18px;
+    clip-path:polygon(0 0,100% 10%,0 20%,100% 30%,0 40%,100% 50%,0 60%,100% 70%,0 80%,100% 90%,0 100%);
+}
+
+.right{
+    right:0;
+    border-radius:0 12px 12px 0;
+}
+.right::after{
+    left:-18px;
+    clip-path:polygon(100% 0,0 10%,100% 20%,0 30%,100% 40%,0 50%,100% 60%,0 70%,100% 80%,0 90%,100% 100%);
+}
+
+/* Message reveal */
+.message{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:18px;
+    font-size:0.9rem;
+    line-height:1.6;
+    color:#3e1f0d;
+    background:#ffd7b5;
+    border-radius:14px;
+    opacity:0;
+    transform:scale(0.8);
+    transition:0.8s ease 0.4s;
+    z-index:1;
+}
+
+/* Unwrap animation */
+.unwrap-box.unwrapped .left{
+    transform:translateX(-120%) rotate(-8deg);
+}
+.unwrap-box.unwrapped .right{
+    transform:translateX(120%) rotate(8deg);
+}
+.unwrap-box.unwrapped .message{
+    opacity:1;
+    transform:scale(1);
+}
+
+/* Hint */
+.tap-text{
+    margin-top:14px;
+    text-align:center;
+    font-size:0.9rem;
+    color:#ffd7b5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🍫 Happy Chocolate Day</h1>
+    <h2>9th February</h2>
+
+    <p>
+        This chocolate carries a little surprise,  
+        wrapped gently just for today 🤎
+    </p>
+
+    <button onclick="openPopup()">Unwrap Your Chocolate 🍫</button>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div>
+        <div class="unwrap-box" id="box" onclick="unwrap()">
+            <div class="wrapper-half left"></div>
+            <div class="wrapper-half right"></div>
+
+            <div class="message">
+                Chocolates melt, moments pass,  
+                but the sweetness of kind words  
+                and shared smiles always stays.  
+                May your day be warm, gentle,  
+                and filled with small happy moments 🤎
+            </div>
+        </div>
+        <div class="tap-text">Tap the wrapper to unwrap</div>
+    </div>
+</div>
+
+<script>
+function openPopup(){
+    document.getElementById("popup").classList.add("active");
+}
+
+function unwrap(){
+    const box=document.getElementById("box");
+    if(!box.classList.contains("unwrapped")){
+        box.classList.add("unwrapped");
+    }
+}
+</script>
+
+</body>
+</html>
